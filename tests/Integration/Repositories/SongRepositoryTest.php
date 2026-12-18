@@ -161,6 +161,24 @@ class SongRepositoryTest extends TestCase
     }
 
     #[Test]
+    public function searchFindsSongsWithAnApostropheInTheTitle(): void
+    {
+        File::ensureDirectoryExists(sandbox_path('search-indexes'));
+
+        config([
+            'scout.driver' => 'tntsearch',
+            'scout.tntsearch.storage' => sandbox_path('search-indexes'),
+        ]);
+
+        $user = create_user();
+        $song = Song::factory()->for($user, 'owner')->createOne(['title' => "Don't Stop"]);
+
+        $results = $this->songRepository->search("Don't Stop", 10, $user);
+
+        self::assertTrue($results->contains(static fn (Song $result): bool => $result->is($song)));
+    }
+
+    #[Test]
     public function getByGenreRandomlyReturnsDistinctSongsFromTheGenreOnly(): void
     {
         $rock = Genre::factory()->has(Song::factory()->count(5))->createOne();
