@@ -33,6 +33,7 @@ class SongResource extends JsonResource
         'play_count',
         'track',
         'track_label',
+        'bitrate',
         'genre',
         'year',
         'disc',
