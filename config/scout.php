@@ -114,6 +114,6 @@ return [
             'distance' => 2,
         ],
         'asYouType' => false,
-        'searchBoolean' => env('TNTSEARCH_BOOLEAN', false),
+        'searchBoolean' => env('TNTSEARCH_BOOLEAN', true),
     ],
 ];

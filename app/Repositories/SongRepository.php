@@ -974,7 +974,7 @@ class SongRepository extends Repository implements ScoutableRepository
     public function search(string $keywords, int $limit, ?User $user = null): Collection
     {
         $user ??= $this->auth->user();
-        $candidateIds = Song::search($keywords)->take(self::SEARCH_CANDIDATE_LIMIT)->keys();
+        $candidateIds = Song::search(e($keywords))->take(self::SEARCH_CANDIDATE_LIMIT)->keys();
 
         $accessibleCandidateIds = Song::query(user: $user)
             ->select('songs.id')
